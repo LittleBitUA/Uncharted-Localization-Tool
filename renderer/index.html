@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file:; font-src 'self' data: file:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Uncharted Studio</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="titlebar">
+    <div class="traffic-space"></div>
+    <div class="crumbs" id="crumbs"><b>Uncharted Studio</b></div>
+    <button class="tb-btn" data-action="palette" data-t-title="Командна панель">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span data-t>Знайти дію</span> <kbd id="kbd-k">⌘K</kbd>
+    </button>
+    <button class="tb-btn icon" data-action="journal" id="tb-journal" data-t-title="Журнал експедиції (⌘D)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+    </button>
+    <button class="tb-btn" data-action="lang-toggle" id="tb-lang" data-t-title="Перемкнути мову" style="font-weight:600;letter-spacing:.06em"></button>
+    <button class="tb-btn icon" data-action="settings" data-t-title="Налаштування проєкту">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar" data-t-aria="Навігація">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="#D4A657" stroke-width="1.4"/>
+          <circle cx="20" cy="20" r="13.5" stroke="#D4A657" stroke-opacity=".45"/>
+          <path d="M20 4.5 23 17l-3 3-3-3z" fill="#E2B96C"/><path d="M20 35.5 17 23l3-3 3 3z" fill="#8C6D3A"/>
+          <path d="M4.5 20 17 17l3 3-3 3zM35.5 20 23 23l-3-3 3-3z" fill="#B48B48" fill-opacity=".75"/>
+          <circle cx="20" cy="20" r="1.8" fill="#11181B" stroke="#E2B96C"/>
+        </svg>
+        <div><div class="name">UNCHARTED</div><div class="sub">STUDIO · UA</div></div>
+      </div>
+      <div class="game-switch" id="game-switch"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="paths-card">
+        <div class="eyebrow-s" style="font-size:10.5px;letter-spacing:.16em;color:var(--dim)" data-t>ШЛЯХИ ПРОЄКТУ</div>
+        <div><div class="k" data-t>Папка гри</div><div class="v" id="path-game" title=""></div></div>
+        <div><div class="k" data-t>Результати</div><div class="v" id="path-out" title=""></div></div>
+        <button class="btn sm ghost" data-action="settings" data-t>Налаштування проєкту</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="content" id="content">
+        <div class="paper"></div>
+        <svg class="topo" width="520" height="340" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          <g stroke="#D4A657" stroke-opacity=".07" stroke-width="1.2">
+            <path d="M520 30c-60 8-110 40-150 30s-70-50-130-40-90 60-160 50"/>
+            <path d="M520 70c-55 10-100 48-148 42s-80-54-128-44-84 70-150 66"/>
+            <path d="M520 112c-50 12-96 56-142 52s-86-56-130-46-80 82-140 84"/>
+            <path d="M520 156c-44 14-86 62-130 62s-92-58-130-48-76 92-126 102"/>
+            <path d="M520 202c-40 16-74 68-114 72s-98-60-130-50-72 100-112 116"/>
+            <path d="M520 250c-34 16-60 70-94 80"/>
+            <circle cx="404" cy="164" r="22"/><circle cx="404" cy="164" r="44"/>
+          </g>
+          <text x="504" y="22" text-anchor="end" fill="#D4A657" fill-opacity=".22" font-family="JetBrains Mono, monospace" font-size="11" id="coords">27°42′ N · 85°19′ E</text>
+        </svg>
+        <div class="content-inner" id="screen"></div>
+      </div>
+      <section class="journal" id="journal" data-t-aria="Журнал експедиції">
+        <div class="journal-head">
+          <span class="t" data-t>Журнал експедиції</span><span class="small" data-t>останні операції</span><span class="grow"></span>
+          <button class="btn sm ghost" data-action="log-copy" data-t>Копіювати</button>
+          <button class="btn sm ghost" data-action="log-clear" data-t>Очистити</button>
+          <button class="btn sm ghost" data-action="journal" data-t>Згорнути</button>
+        </div>
+        <ol id="log"></ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span><span class="dot" id="st-dot"></span><span id="st-text" data-t>Запуск бекенду…</span></span>
+    <span class="mini-bar hidden" id="st-bar"><div></div></span>
+    <span id="st-pct" class="mono"></span>
+    <button class="hidden" id="st-cancel" data-action="cancel" data-t>Скасувати</button>
+    <span class="grow" id="st-progress-name"></span>
+    <span id="st-game"></span>
+    <span id="st-py"></span>
+    <span id="st-last" class="mono" style="max-width:380px;overflow:hidden;text-overflow:ellipsis"></span>
+    <button data-action="open-last"><span data-t>Відкрити</span> <span id="kbd-o">⌘O</span></button>
+  </footer>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="overlay-root"></div>
+<script src="i18n.js"></script>
+<script src="ui.js"></script>
+<script src="screens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

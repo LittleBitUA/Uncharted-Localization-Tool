@@ -1,0 +1,19 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Outputs and project data: game text and private notes are never committed
+Uncharted-Output/
+studio/TextureDictionaries.csv
+studio/games/golden_abyss/all_text.txt
+studio/games/golden_abyss/payload/
+studio/games/golden_abyss/docs/
+
+# Golden Abyss installer build products (built by tools/build_portable.py or release_tools/build_installer.*)
+studio/games/golden_abyss/release_tools/GA_UA_Installer.exe
+studio/games/golden_abyss/release_tools/_publish/
+studio/games/golden_abyss/release_tools/installer_src/bin/
+studio/games/golden_abyss/release_tools/installer_src/obj/
